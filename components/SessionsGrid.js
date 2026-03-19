@@ -5,10 +5,12 @@
 //  This is a Client Component because it manages interactive state:
 //  the active filter and the RSVP modal.
 //
-//  To add or edit sessions, update /data/sessions.json — no code changes needed.
+//  Sessions need "recurrence" (e.g. "Every Monday") and "nextSession" (e.g. "Mon Mar 24 · 7:30 AM").
+//  See /data/sessions.json.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { strings } from '@/content/strings'
 
 // ── Visual config for each session type ──────────────────────────────────────
@@ -57,7 +59,8 @@ function SessionCard({ session, onRsvp }) {
   const scarce    = remaining <= 5
 
   return (
-    <div className="rounded-2xl overflow-hidden border border-black/[0.07] bg-white flex flex-col">
+    <Link href={`/sessions/${session.id}`} className="block h-full">
+    <div className="rounded-2xl overflow-hidden border border-black/[0.07] bg-white flex flex-col h-full cursor-pointer hover:border-[#4A6044]/20 transition-colors">
 
       {/* Colour-coded top accent bar */}
       <div className={`h-1 w-full ${type.bar}`} />
@@ -65,7 +68,7 @@ function SessionCard({ session, onRsvp }) {
       <div className="p-6 flex flex-col flex-1 min-h-0">
 
         {/* Top section — badges, title, day/time, description */}
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 flex-1 min-h-0">
           {/* Type badge + Free badge */}
           <div className="flex items-center justify-between">
             <span className={`text-[0.7rem] font-medium px-3 py-1 rounded-full ${type.badge}`}>
@@ -83,20 +86,24 @@ function SessionCard({ session, onRsvp }) {
             </h3>
           </div>
 
-          {/* Day, time, duration */}
-          <div className="flex flex-col gap-1.5 text-sm text-muted">
-            <div className="flex items-center gap-2">
+          {/* Recurrence + next session — clean two-line date display */}
+          <div className="flex flex-col gap-1.5">
+            <div className="flex items-center gap-2 text-xs text-muted">
               <CalendarIcon />
-              <span>{session.day}</span>
+              <span>{session.recurrence || session.day}</span>
             </div>
-            <div className="flex items-center gap-2">
-              <ClockIcon />
-              <span>{session.time} {strings.sessions.timeSuffix} · {session.duration} {strings.sessions.durationUnit}</span>
-            </div>
+            {session.nextSession && (
+              <div className="flex items-center gap-2 text-sm">
+                <ClockIcon />
+                <span className="text-gray-900 font-medium">
+                  {strings.sessions.nextSession}: {session.nextSession} {strings.sessions.timeSuffix}
+                </span>
+              </div>
+            )}
           </div>
 
-          {/* Two-sentence description */}
-          <p className="text-sm text-muted leading-relaxed">
+          {/* Two-sentence description — flex-1 expands to fill space */}
+          <p className="text-sm text-muted leading-relaxed flex-1 min-h-0">
             {session.description}
           </p>
         </div>
@@ -125,7 +132,7 @@ function SessionCard({ session, onRsvp }) {
               <span className="text-sm text-gray-900">
                 {session.instructor}
               </span>
-              <span className="text-xs text-muted leading-snug">
+              <span className="text-xs text-muted leading-snug line-clamp-3">
                 {session.instructorBio}
               </span>
             </div>
@@ -136,10 +143,10 @@ function SessionCard({ session, onRsvp }) {
           )}
           </div>
 
-          {/* Action buttons */}
-          <div className="flex gap-2 pt-1">
+          {/* Action buttons — stop propagation so card click doesn't navigate */}
+          <div className="flex gap-2 pt-1" onClick={(e) => e.stopPropagation()}>
             <button
-              onClick={() => onRsvp(session)}
+              onClick={(e) => { e.stopPropagation(); onRsvp(session) }}
               className="flex-1 border border-[#4A6044]/25 text-[#4A6044] px-4 py-2.5 rounded-full text-sm font-medium hover:bg-[#EEF2EC] transition-colors"
             >
               {strings.sessions.rsvpButton}
@@ -148,6 +155,7 @@ function SessionCard({ session, onRsvp }) {
               href={session.jitsiUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
               className="flex-1 bg-[#4A6044] text-white px-4 py-2.5 rounded-full text-sm font-medium text-center hover:bg-[#4A6044]/90 transition-colors"
             >
               {strings.sessions.joinButton} →
@@ -157,6 +165,7 @@ function SessionCard({ session, onRsvp }) {
 
       </div>
     </div>
+    </Link>
   )
 }
 
@@ -337,7 +346,7 @@ export default function SessionsGrid({ sessions }) {
 
       {/* Session cards grid — or empty state when no sessions match filters */}
       {filtered.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
           {filtered.map((session) => (
             <SessionCard
               key={session.id}

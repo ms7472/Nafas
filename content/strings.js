@@ -81,6 +81,10 @@ export const strings = {
     emptyStateTitle:   'No sessions match',
     emptyStateHint:    'Try changing the type or language filters above.',
 
+    nextSession:      'Next',
+    backToSessions:   '← Back to sessions',
+    whatToExpect:     'What to expect',
+    upcomingDates:    'Upcoming dates',
     // RSVP modal
     rsvpButton:       'RSVP',
     rsvpModalLabel:   'Reserve your spot',
@@ -88,8 +92,8 @@ export const strings = {
     rsvpEmailLabel:   'Email address',
     rsvpSubmitButton: 'Save my spot',
     rsvpSuccessTitle: "You're in!",
-    // {email} is replaced at runtime with the submitted email address
-    rsvpSuccessBody:  "We'll send a reminder to {email} before the session.",
+    // RSVP is visual-only for now — no backend, no emails sent
+    rsvpSuccessBody:  "Your spot is reserved. Use the Join button above when it's time.",
   },
 
   // ── Instructors page ──────────────────────────────────────────────────────
