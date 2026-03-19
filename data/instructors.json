@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Sara Khalil",
+    "initials": "SK",
+    "specialty": "Yoga & Meditation",
+    "bio": "Certified yoga instructor with 8 years of practice. Sara teaches slow flow and restorative yoga, with an emphasis on breath awareness and nervous system regulation.",
+    "sessionsPerWeek": 2
+  },
+  {
+    "name": "Lina Haddad",
+    "initials": "LH",
+    "specialty": "Yoga",
+    "bio": "Former dancer turned yoga teacher. Lina's classes blend fluid movement with mindfulness, making yoga accessible for complete beginners.",
+    "sessionsPerWeek": 1
+  },
+  {
+    "name": "Omar Nassar",
+    "initials": "ON",
+    "specialty": "Breathwork & Meditation",
+    "bio": "Omar discovered breathwork during a difficult period and has since guided hundreds of people through breath-based stress relief. His sessions are grounding and deeply calming.",
+    "sessionsPerWeek": 2
+  },
+  {
+    "name": "Maya Rizk",
+    "initials": "MR",
+    "specialty": "Breathwork",
+    "bio": "Trained in conscious connected breathing and pranayama, Maya creates a safe container for emotional release and deep relaxation through the breath.",
+    "sessionsPerWeek": 1
+  }
+]

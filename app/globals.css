@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base resets ───────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Prevent layout shift from scrollbar appearing */
+html {
+  overflow-y: scroll;
+}
+
+/* ── Arabic text ───────────────────────────────────────── */
+/* Applied to any element with dir="rtl" or lang="ar" */
+[lang="ar"],
+[dir="rtl"] {
+  font-family: var(--font-cormorant), Georgia, serif;
+  letter-spacing: 0;
+}
+
+/* ── Subtle breathing animation for hero circles ───────── */
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.06;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.1;
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+}
+
+.animate-breathe-slow {
+  animation: breathe 7s ease-in-out infinite;
+}
+
+.animate-breathe-slower {
+  animation: breathe 10s ease-in-out infinite;
+  animation-delay: 1s;
+}
